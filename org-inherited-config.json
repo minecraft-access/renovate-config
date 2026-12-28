@@ -73,6 +73,35 @@
       "additionalReviewers": [
         "sgmedev"
       ]
+    },
+    {
+      "description": "Temporarily use Google Maven Central mirror to avoid 429 rate limits",
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchPackageNames": [
+        "com.google.code.findbugs:jsr305",
+        "org.projectlombok:lombok",
+        "org.assertj:assertj-core",
+        "org.junit.jupiter:junit-jupiter",
+        "org.junit.jupiter:junit-jupiter-params",
+        "org.junit.platform:junit-platform-launcher",
+        "org.mockito:mockito-core",
+        "org.mockito:mockito-junit-jupiter",
+        "com.puppycrawl.tools:checkstyle",
+        "org.apache.maven.plugins:maven-compiler-plugin",
+        "org.apache.maven.plugins:maven-gpg-plugin",
+        "org.apache.maven.plugins:maven-jar-plugin",
+        "org.apache.maven.plugins:maven-javadoc-plugin",
+        "org.apache.maven.plugins:maven-resources-plugin",
+        "org.apache.maven.plugins:maven-source-plugin",
+        "org.apache.maven.plugins:maven-surefire-plugin",
+        "org.sonatype.central:central-publishing-maven-plugin",
+        "io.github.download-maven-plugin:download-maven-plugin"
+      ],
+      "registryUrls": [
+        "https://maven-central.storage-download.googleapis.com/maven2/"
+      ]
     }
   ]
 }
