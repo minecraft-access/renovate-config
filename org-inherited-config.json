@@ -1,0 +1,78 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-inherited-schema.json",
+  "onboarding": false,
+  "requireConfig": "optional",
+  "extends": [
+    "config:best-practices",
+    ":disableDependencyDashboard"
+  ],
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "addLabels": [
+      "security"
+    ]
+  },
+  "reviewers": [
+    "BrailleBennett"
+  ],
+  "nix": {
+    "enabled": true
+  },
+  "git-submodules": {
+    "enabled": true
+  },
+  "lockFileMaintenance": {
+    "schedule": [
+      "before 10am on sunday"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Disable all packages by default so repos opt in to extra managers",
+      "matchPackageNames": [
+        "*"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Group and immediately open updates for submodules",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "enabled": true,
+      "groupName": "git submodules",
+      "schedule": [
+        "at any time"
+      ],
+      "additionalReviewers": [
+        "sgmedev"
+      ]
+    },
+    {
+      "description": "Group and run Actions updates weekly on Sunday mornings",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "enabled": true,
+      "groupName": "github actions",
+      "schedule": [
+        "before 10am on sunday"
+      ]
+    },
+    {
+      "description": "Group and run Nix updates weekly on Sunday mornings",
+      "matchManagers": [
+        "nix"
+      ],
+      "enabled": true,
+      "groupName": "nix",
+      "schedule": [
+        "before 10am on sunday"
+      ],
+      "additionalReviewers": [
+        "sgmedev"
+      ]
+    }
+  ]
+}
