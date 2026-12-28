@@ -55,7 +55,7 @@
         "github-actions"
       ],
       "enabled": true,
-      "groupName": "github actions",
+      "groupName": "weekly dependencies",
       "schedule": [
         "before 10am on sunday"
       ]
